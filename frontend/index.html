@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShaadiSmart | Seating Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="ambient-petals" aria-hidden="true">
+    <span class="petal p1"></span>
+    <span class="petal p2"></span>
+    <span class="petal p3"></span>
+    <span class="petal p4"></span>
+    <span class="petal p5"></span>
+  </div>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon"><img src="/assets/images/sticker_marigold_diya.png" alt="" class="sticker-brand" /></span>
+      <div>
+        <strong class="brand-wordmark">ShaadiSmart</strong>
+        <small>Wedding seating, made thoughtful</small>
+      </div>
+    </div>
+    <img src="/assets/images/topbar_pheras.png" alt="" class="topbar-pheras" aria-hidden="true" />
+    <div class="top-actions">
+      <button class="btn ghost" id="loadSaved">Load saved plan</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1 class="hero-quote">Every guest,<br /><span class="hero-quote-accent">in the right place.</span></h1>
+        <span class="hero-flourish" aria-hidden="true"></span>
+        <p class="sub hero-subline">Upload your guest list CSV once — ShaadiSmart extracts families, mobility needs, preferences &amp; relationships, optimizes seating with OR-Tools, and renders your live wedding hall layout.</p>
+        <img src="/assets/images/sticker_mandap_arch.png" alt="" class="sticker-hero" aria-hidden="true" />
+      </div>
+
+      <div class="import-panel">
+        <div class="source-tabs" role="tablist">
+          <button type="button" class="source-tab active" data-tab="csv" role="tab" aria-selected="true">Import CSV</button>
+          <button type="button" class="source-tab" data-tab="demo" role="tab" aria-selected="false">Demo Data</button>
+        </div>
+
+        <div id="csvTabPanel" class="tab-panel">
+          <label id="csvDropzone" class="dropzone" for="csvFileInput">
+            <input id="csvFileInput" type="file" accept=".csv,text/csv" hidden />
+            <div class="dropzone-icon">⇧</div>
+            <div class="dropzone-text">
+              <strong id="csvFileName">Drop Excel-exported guest_list.csv here</strong>
+              <small>Names, family, mobility, grandparents, preferences &amp; relationships</small>
+            </div>
+          </label>
+          <div class="import-row">
+            <div class="field-inline">
+              <label for="capacitySelect">Seats / table</label>
+              <select id="capacitySelect">
+                <option value="4">4 guests</option>
+                <option value="6">6 guests</option>
+                <option value="8" selected>8 guests</option>
+                <option value="10">10 guests</option>
+              </select>
+            </div>
+            <label class="check-inline">
+              <input id="autoOptimizeCheck" type="checkbox" checked />
+              <span>Auto-optimize on upload</span>
+            </label>
+          </div>
+          <div class="import-actions">
+            <button id="importOptimizeBtn" class="btn primary" type="button">✦ Import &amp; generate plan</button>
+            <button id="downloadTemplateBtn" class="btn ghost" type="button">Sample CSV</button>
+          </div>
+        </div>
+
+        <div id="demoTabPanel" class="tab-panel" hidden>
+          <div class="generate-controls">
+            <div class="field-inline">
+              <label for="demoCapacitySelect">Seats per table</label>
+              <select id="demoCapacitySelect">
+                <option value="4">4 guests</option>
+                <option value="6">6 guests</option>
+                <option value="8" selected>8 guests</option>
+                <option value="10">10 guests</option>
+              </select>
+            </div>
+            <div class="field-inline">
+              <label for="guestCountSelect">Demo guest count</label>
+              <select id="guestCountSelect">
+                <option value="100">100</option>
+                <option value="400" selected>400</option>
+                <option value="500">500</option>
+                <option value="800">800</option>
+              </select>
+            </div>
+            <button id="optimizeBtn" class="btn primary" type="button">✦ Generate seating plan</button>
+          </div>
+          <small class="panel-hint">Uses synthetic wedding data with grandparents, wheelchair guests, families, and separation rules.</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="extractionBar" class="extraction-bar" hidden></section>
+
+    <details class="advanced-config" id="venueConfigDetails">
+      <summary>Venue zones, accessibility &amp; relationship rules</summary>
+
+      <div class="config-grid">
+        <div class="config-card">
+          <div class="config-head">
+            <h3>Venue zones &amp; accessibility</h3>
+            <div class="config-head-actions">
+              <button type="button" class="btn ghost small-btn" id="syncZonesFromPlanBtn">Load current zones</button>
+              <button type="button" class="btn secondary small-btn" id="addZoneRowBtn">+ Add zone</button>
+            </div>
+          </div>
+          <div id="zoneRowsContainer" class="zone-rows"></div>
+          <div class="config-foot">
+            <small>Wheelchair / mobility guests are only seated at tables marked <b>Accessible</b> (with aisle clearance &amp; turning space). Grandparents avoid <b>Drafty</b> zones.</small>
+            <button type="button" class="btn primary small-btn" id="applyVenueBtn">Apply &amp; re-optimize</button>
+          </div>
+        </div>
+
+        <div class="config-card">
+          <div class="config-head">
+            <h3>Family &amp; separation rules</h3>
+          </div>
+          <div id="ruleBuilderHint" class="panel-hint">Import a CSV or generate a plan to add visual guest relationship rules.</div>
+          <div id="ruleBuilderControls" class="rule-builder" hidden>
+            <select id="ruleTypeSelect" aria-label="Rule type">
+              <option value="must">Must sit together</option>
+              <option value="cannot">Cannot sit together</option>
+              <option value="guardian">Guardian → Child</option>
+            </select>
+            <select id="ruleGuestASelect" aria-label="First guest"></select>
+            <select id="ruleGuestBSelect" aria-label="Second guest"></select>
+            <button type="button" class="btn secondary small-btn" id="addRuleBtn">+ Add rule</button>
+          </div>
+          <div id="activeRulesList" class="active-rules"></div>
+        </div>
+      </div>
+    </details>
+
+    <section class="stats" id="stats">
+      <article><small>Guests seated</small><strong id="guestCount">—</strong><span id="guestSub">One assignment per guest</span></article>
+      <article><small>Tables in venue</small><strong id="tableCount">—</strong><span id="tableCapacity">Capacity overview</span></article>
+      <article><small>Plan changes</small><strong id="changedCount">—</strong><span>Moved from previous plan</span></article>
+    </section>
+
+    <div id="notice" class="notice" hidden></div>
+
+    <section id="floorplanSection" class="floorplan-card">
+      <div class="floorplan-head">
+        <div>
+          <p class="eyebrow small-eye">LIVE TOP-DOWN VISUAL</p>
+          <h2>Wedding hall floorplan</h2>
+          <p class="floorplan-sub" id="floorplanSub">Drag the Mandap/Stage or any zone header to customize — every section adjusts automatically.</p>
+        </div>
+        <div class="floorplan-controls">
+          <div class="segmented" role="group" aria-label="View mode">
+            <button type="button" class="seg-btn active" data-view="both">Hall + Cards</button>
+            <button type="button" class="seg-btn" data-view="hall">Hall Only</button>
+            <button type="button" class="seg-btn" data-view="cards">Cards Only</button>
+          </div>
+          <label id="customCoordsWrap" class="check-inline compact" hidden>
+            <input id="customCoordsToggle" type="checkbox" />
+            <span>Use X/Y coords</span>
+          </label>
+          <div class="zoom-controls">
+            <button type="button" class="btn ghost icon-btn" id="zoomOutBtn" title="Zoom out">−</button>
+            <span id="zoomLabel">100%</span>
+            <button type="button" class="btn ghost icon-btn" id="zoomInBtn" title="Zoom in">+</button>
+            <button type="button" class="btn ghost small-btn" id="zoomFitBtn" title="Fit hall">Fit</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-bar" id="floorplanStudioBar">
+        <div class="studio-group">
+          <label class="studio-label" for="layoutPresetSelect">Layout</label>
+          <select id="layoutPresetSelect" aria-label="Predefined hall layout">
+            <option value="classic" selected>Classic Banquet</option>
+            <option value="amphitheatre">Royal Amphitheatre</option>
+            <option value="courtyard">Grand Courtyard</option>
+            <option value="center_mandap">Center Mandap (360°)</option>
+            <option value="custom">Custom Layout</option>
+          </select>
+        </div>
+
+        <div class="studio-group dims-group">
+          <label class="studio-label" for="hallLengthInput">Hall size</label>
+          <input id="hallLengthInput" type="number" min="20" max="600" step="1" value="120" class="dim-input" aria-label="Hall length" title="Hall length" />
+          <span class="dim-sep">×</span>
+          <input id="hallWidthInput" type="number" min="20" max="600" step="1" value="80" class="dim-input" aria-label="Hall width" title="Hall width" />
+          <select id="hallUnitSelect" class="unit-select" aria-label="Dimension unit">
+            <option value="ft" selected>ft</option>
+            <option value="m">m</option>
+          </select>
+        </div>
+
+        <span id="hallDimStatus" class="studio-pill">9,600 sq ft · ideal ~533 guests</span>
+        <span id="sightlineStatus" class="studio-pill clear" hidden>◉ All views clear</span>
+
+        <div class="studio-actions">
+          <label class="check-inline compact">
+            <input id="sightlinesToggle" type="checkbox" />
+            <span>Sightlines</span>
+          </label>
+          <button type="button" class="btn ghost small-btn" id="rotateStageBtn" title="Switch Mandap / Stage shape &amp; orientation">↻ Mandap</button>
+          <button type="button" class="btn ghost small-btn" id="tidyZonesBtn" title="Separate overlapping zones while keeping Mandap where you placed it">Tidy</button>
+          <button type="button" class="btn ghost small-btn" id="resetLayoutBtn" title="Reset to selected preset">Reset</button>
+          <button type="button" class="btn primary small-btn" id="saveLayoutBtn" title="Save high-res layout PNG + seating arrangement CSV to a local folder" disabled>Save layout</button>
+        </div>
+      </div>
+
+      <div id="floorplanViewport" class="floorplan-viewport">
+        <div id="floorplanCanvas" class="floorplan-canvas">
+          <div class="empty">
+            <img src="/assets/images/sticker_lotus_glow.png" alt="" class="sticker-empty" aria-hidden="true" />
+            <h3>Your wedding hall layout will appear here</h3>
+            <p>Import a CSV guest list or click “Generate seating plan” to see zones, round tables, chairs, and seated guests from a top view.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="tableInspector" class="table-inspector" hidden></div>
+
+      <div id="floorplanLegend" class="floorplan-legend">
+        <div class="legend-group" id="zoneLegend"></div>
+        <div class="legend-group">
+          <span class="leg-item"><i class="leg-dot occupied"></i>Seated guest (color = family)</span>
+          <span class="leg-item"><i class="leg-dot empty"></i>Empty chair</span>
+          <span class="leg-item"><i class="leg-dot acc">♿</i>Wheelchair / accessible</span>
+          <span class="leg-item"><i class="leg-dot gp">★</i>Grandparent</span>
+          <span class="leg-item"><i class="leg-dot draft">≈</i>Drafty table</span>
+          <span class="leg-item"><i class="leg-door bridal"></i>Bridal entry</span>
+          <span class="leg-item"><i class="leg-door guest"></i>Guest entry</span>
+          <span class="leg-item"><i class="leg-door exit"></i>Exit</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="late-rsvp">
+        <h2>Late RSVP / Add guest</h2>
+        <div class="late-rsvp-row">
+          <input id="newGuestName" placeholder="Guest name" />
+          <input id="newGuestFamily" placeholder="Family (optional)" class="compact-input" />
+          <select id="newGuestMobility" title="Mobility">
+            <option value="standard">Standard mobility</option>
+            <option value="limited_mobility">Wheelchair / limited</option>
+          </select>
+          <select id="newGuestWarmth" title="Comfort preference">
+            <option value="any">Any zone</option>
+            <option value="warm">Prefers warm</option>
+            <option value="neutral">Neutral</option>
+            <option value="cool">Prefers cool</option>
+          </select>
+          <label class="check-inline compact">
+            <input id="newGuestGrandparent" type="checkbox" />
+            <span>Grandparent</span>
+          </label>
+          <button id="addGuestBtn" class="btn secondary" type="button">Add &amp; re-optimize</button>
+        </div>
+        <small>New guests are added to the active plan; previous seating is prioritized to avoid reshuffling.</small>
+      </div>
+
+      <div class="tools-block">
+        <div>
+          <h2>Table cards &amp; actions</h2>
+          <p id="planMessage">Import a CSV or generate a plan to view your seating arrangement.</p>
+        </div>
+        <div class="tools">
+          <input id="searchInput" type="search" placeholder="Search guest, family or table…" />
+          <select id="zoneFilter"><option value="all">All zones</option></select>
+          <button id="saveBtn" class="btn secondary" disabled>Save plan</button>
+          <button id="exportBtn" class="btn secondary" disabled>Export CSV</button>
+          <button id="printBtn" class="btn ghost" disabled>Print</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tablesGrid" class="tables-grid">
+      <div class="empty">
+        <div class="empty-icon">♧</div>
+        <h3>Your seating plan starts here</h3>
+        <p>Upload your Excel-exported CSV or choose demo settings above to assign guests and view tables.</p>
+      </div>
+    </section>
+
+    <section class="help">
+      <strong>Manual adjustments:</strong> Drag a guest chip to another table card <em>or directly onto any round table in the top-down hall floorplan</em>. ShaadiSmart checks table capacity, full accessibility, grandparent comfort, and symmetric family/separation rules before saving the move.
+    </section>
+  </main>
+
+  <footer class="wedding-footer">
+    <div class="footer-overlay" aria-hidden="true"></div>
+    <div class="footer-content">
+      <span class="wordmark-samarkan">ShaadiSmart</span>
+    </div>
+  </footer>
+  <script src="/assets/floorplan.js"></script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

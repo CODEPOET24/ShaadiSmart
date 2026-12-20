@@ -1,0 +1,58 @@
+{
+  "guests": [
+    {
+      "guest_id": "G1",
+      "name": "Grandmother",
+      "is_grandparent": true,
+      "warmth_preference": "warm",
+      "must_sit_with": [
+        "G2"
+      ]
+    },
+    {
+      "guest_id": "G2",
+      "name": "Grandfather",
+      "is_grandparent": true
+    },
+    {
+      "guest_id": "G3",
+      "name": "Wheelchair Guest",
+      "mobility": "limited_mobility"
+    },
+    {
+      "guest_id": "G4",
+      "name": "Uncle A",
+      "cannot_sit_with": [
+        "G5"
+      ]
+    },
+    {
+      "guest_id": "G5",
+      "name": "Uncle B"
+    },
+    {
+      "guest_id": "G6",
+      "name": "Cousin",
+      "warmth_preference": "cool"
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "T1",
+      "capacity": 3,
+      "accessible": true,
+      "drafty": false,
+      "warmth": "warm",
+      "zone": "Warm Area"
+    },
+    {
+      "table_id": "T2",
+      "capacity": 3,
+      "accessible": true,
+      "drafty": true,
+      "warmth": "cool",
+      "zone": "Near Door"
+    }
+  ],
+  "time_limit_seconds": 5
+}

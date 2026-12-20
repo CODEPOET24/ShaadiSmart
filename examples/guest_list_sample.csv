@@ -1,0 +1,49 @@
+Guest ID,Name,Family,Keep Family Together,Mobility,Grandparent,Warmth Preference,Must Sit With,Cannot Sit With,Guardian,Preferred Zone,Notes
+G001,Dadi Kamla Sharma,Sharma Family,no,standard,yes,warm,G002,,,Near Stage (Warm),Bride's grandmother
+G002,Dada Ramesh Sharma,Sharma Family,no,limited_mobility,yes,warm,G001,,,Accessible Lounge,Uses wheelchair
+G003,Rajesh Sharma,Sharma Family,no,standard,no,warm,G004,,,,Father of the bride
+G004,Sunita Sharma,Sharma Family,no,standard,no,warm,G003,,,,Mother of the bride
+G005,Aarav Sharma,Sharma Family,no,standard,no,neutral,,,,,Brother of the bride
+G006,Ananya Sharma,Sharma Family,no,standard,no,any,,,,,Bride
+G007,Riya Sharma,Sharma Family,no,standard,no,any,,,G004,,Young niece
+G008,Vikram Sharma,Sharma Family,no,standard,no,cool,,,,,Uncle
+G009,Nani Meena Patel,Patel Family,no,standard,yes,warm,G010,,,Near Stage (Warm),Groom's grandmother
+G010,Nana Harish Patel,Patel Family,no,standard,yes,warm,G009,,,Near Stage (Warm),Groom's grandfather
+G011,Mahesh Patel,Patel Family,no,standard,no,warm,G012,,,,Father of the groom
+G012,Kavita Patel,Patel Family,no,standard,no,neutral,G011,,,,Mother of the groom
+G013,Dev Patel,Patel Family,no,standard,no,any,,,,,Groom
+G014,Diya Patel,Patel Family,no,standard,no,cool,,,,,Sister of the groom
+G015,Karan Patel,Patel Family,no,limited_mobility,no,neutral,,,,Accessible Lounge,Recovering from leg injury; wheelchair
+G016,Aanya Patel,Patel Family,no,standard,no,any,,,G012,,Little cousin
+G017,Uncle Suresh Verma,Verma Family,no,standard,no,warm,G018,G025,,,Keep apart from Uncle Ashok
+G018,Aunty Neeta Verma,Verma Family,no,standard,no,warm,G017,,,,
+G019,Rohit Verma,Verma Family,no,standard,no,cool,G020,,,,
+G020,Pooja Verma,Verma Family,no,standard,no,cool,G019,,,,
+G021,Kabir Verma,Verma Family,no,standard,no,any,,,G019,,Child
+G022,Dadi Savitri Verma,Verma Family,no,standard,yes,warm,,,,Family & Quiet,Elderly relative
+G023,Ritu Malhotra,Malhotra Family,no,standard,no,neutral,G024,,,,
+G024,Sanjay Malhotra,Malhotra Family,no,standard,no,neutral,G023,,,,
+G025,Uncle Ashok Malhotra,Malhotra Family,no,standard,no,cool,G026,G017,,,Family rivalry with Suresh
+G026,Aunty Geeta Malhotra,Malhotra Family,no,standard,no,cool,G025,,,,
+G027,Ishaan Malhotra,Malhotra Family,no,standard,no,cool,,,,,
+G028,Tara Malhotra,Malhotra Family,no,limited_mobility,yes,neutral,,,,Accessible Lounge,Elderly; uses walker
+G029,Arjun Khan,Khan Family,no,standard,no,cool,G030,,,Garden / AC (Cool),Family friend
+G030,Zara Khan,Khan Family,no,standard,no,cool,G029,,,Garden / AC (Cool),
+G031,Imran Khan,Khan Family,no,standard,no,any,,,,,
+G032,Sana Khan,Khan Family,no,standard,no,neutral,,,,,
+G033,Farhan Khan,Khan Family,no,standard,no,cool,,,,,
+G034,Amina Khan,Khan Family,no,standard,yes,warm,,,,Family & Quiet,Grandmother
+G035,Priya Nair,Nair Family,no,standard,no,any,G036,,,,Bride's college friend
+G036,Rohan Nair,Nair Family,no,standard,no,cool,G035,,,,
+G037,Meera Nair,Nair Family,no,standard,no,neutral,,,,,
+G038,Arvind Nair,Nair Family,no,standard,no,cool,,,,,
+G039,Nisha Nair,Nair Family,no,standard,no,any,,,,,
+G040,Siddharth Nair,Nair Family,no,standard,no,cool,,G045,,,Prefer separate from Vivek
+G041,Neha Joshi,College Friends,no,standard,no,cool,G042,,,Garden / AC (Cool),
+G042,Aditya Rao,College Friends,no,standard,no,cool,G041,,,Garden / AC (Cool),
+G043,Sneha Iyer,College Friends,no,standard,no,any,,,,,
+G044,Kunal Mehta,College Friends,no,standard,no,cool,,,,,Prefers AC breeze
+G045,Vivek Kapoor,Office Colleagues,no,standard,no,neutral,,G040,,,
+G046,Shreya Banerjee,Office Colleagues,no,standard,no,neutral,G047,,,,
+G047,Rahul Das,Office Colleagues,no,standard,no,any,G046,,,,
+G048,Manish Tiwari,Office Colleagues,no,limited_mobility,no,neutral,,,,Accessible Lounge,Wheelchair access required
